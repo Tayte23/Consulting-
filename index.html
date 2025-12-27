@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAITEQ — Cloud & AI Consulting</title>
+  <meta name="description" content="TAITEQ helps teams automate work, deploy reliable cloud systems, and launch AI solutions—fast, secure, and measurable." />
+  <style>
+    :root{
+      --bg:#050816;
+      --bg2:#070b1f;
+      --card:#0b1228cc;
+      --card2:#0b1228;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --line:#1f2a44;
+      --accent:#22c55e;   /* green */
+      --accent2:#38bdf8;  /* blue */
+      --accent3:#a78bfa;  /* purple */
+      --warn:#fbbf24;
+      --danger:#fb7185;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --glow: 0 0 0 1px rgba(56,189,248,.15), 0 0 30px rgba(56,189,248,.12);
+      --glow2: 0 0 0 1px rgba(34,197,94,.18), 0 0 30px rgba(34,197,94,.12);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; padding:0; background: radial-gradient(1200px 700px at 15% 10%, rgba(56,189,248,.12), transparent 55%),
+                                     radial-gradient(900px 600px at 85% 20%, rgba(34,197,94,.11), transparent 55%),
+                                     radial-gradient(900px 700px at 60% 90%, rgba(167,139,250,.12), transparent 55%),
+                                     linear-gradient(180deg, var(--bg), var(--bg2));
+              color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+    a{ color:inherit; text-decoration:none; }
+    .container{ max-width: var(--max); margin:0 auto; padding: 0 18px; }
+    .nav{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(5,8,22,.55);
+      border-bottom: 1px solid rgba(31,42,68,.65);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius: 12px;
+      background:
+        radial-gradient(18px 18px at 30% 25%, rgba(56,189,248,.95), transparent 55%),
+        radial-gradient(18px 18px at 70% 70%, rgba(34,197,94,.95), transparent 58%),
+        linear-gradient(140deg, rgba(56,189,248,.35), rgba(34,197,94,.25));
+      box-shadow: var(--glow), 0 10px 25px rgba(0,0,0,.35);
+      border: 1px solid rgba(56,189,248,.25);
+    }
+    .brand span{ opacity:.9; }
+    .nav-links{ display:flex; gap: 14px; flex-wrap:wrap; justify-content:flex-end; }
+    .nav-links a{
+      font-size: 14px; color: rgba(229,231,235,.85);
+      padding: 8px 10px; border-radius: 12px;
+      border: 1px solid transparent;
+    }
+    .nav-links a:hover{
+      border-color: rgba(56,189,248,.25);
+      background: rgba(56,189,248,.07);
+    }
+    .cta{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56,189,248,.25);
+      background: linear-gradient(180deg, rgba(56,189,248,.12), rgba(56,189,248,.06));
+      box-shadow: var(--glow);
+      font-weight:700; font-size: 14px;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.primary{
+      border: 1px solid rgba(34,197,94,.35);
+      background: linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.08));
+      box-shadow: var(--glow2);
+    }
+    .btn.secondary{
+      border: 1px solid rgba(167,139,250,.35);
+      background: linear-gradient(180deg, rgba(167,139,250,.16), rgba(167,139,250,.06));
+    }
+    .hero{
+      padding: 54px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .cta{ justify-content:flex-start; }
+    }
+
+    .panel{
+      border: 1px solid rgba(31,42,68,.75);
+      background: linear-gradient(180deg, rgba(11,18,40,.72), rgba(11,18,40,.45));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(600px 240px at 20% 0%, rgba(56,189,248,.18), transparent 60%),
+                  radial-gradient(600px 240px at 80% 10%, rgba(34,197,94,.15), transparent 60%);
+      pointer-events:none;
+    }
+    .panel-inner{ position:relative; padding: 26px; }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(56,189,248,.25);
+      background: rgba(56,189,248,.06);
+      color: rgba(229,231,235,.92);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent2);
+      box-shadow: 0 0 18px rgba(56,189,248,.6);
+    }
+    h1{
+      margin:0;
+      font-size: 46px;
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    @media (max-width: 520px){ h1{ font-size: 38px; } }
+    .grad{
+      background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color: transparent;
+    }
+    .sub{
+      margin: 14px 0 18px;
+      color: rgba(229,231,235,.82);
+      font-size: 16px;
+      line-height:1.55;
+      max-width: 58ch;
+    }
+    .bullets{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 920px){ .bullets{ grid-template-columns: 1fr; } }
+    .pill{
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(31,42,68,.75);
+      background: rgba(5,8,22,.35);
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .pill b{ display:block; font-size: 14px; }
+    .pill span{ color: rgba(156,163,175,.92); font-size: 13px; line-height: 1.35; }
+    .icon{
+      width:34px; height:34px; border-radius: 14px;
+      border:1px solid rgba(56,189,248,.24);
+      background: linear-gradient(180deg, rgba(56,189,248,.14), rgba(56,189,248,.06));
+      box-shadow: var(--glow);
+      display:flex; align-items:center; justify-content:center;
+      flex: 0 0 auto;
+    }
+
+    .mini{
+      display:grid;
+      gap: 12px;
+    }
+    .stat{
+      border: 1px solid rgba(31,42,68,.75);
+      background: linear-gradient(180deg, rgba(5,8,22,.45), rgba(5,8,22,.25));
+      border-radius: var(--radius);
+      padding: 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .stat::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(280px 160px at 20% 0%, rgba(34,197,94,.18), transparent 60%),
+                  radial-gradient(280px 160px at 80% 0%, rgba(56,189,248,.18), transparent 60%);
+      pointer-events:none;
+      opacity:.85;
+    }
+    .stat > *{ position:relative; }
+    .stat h3{ margin:0; font-size: 14px; color: rgba(229,231,235,.9); }
+    .stat p{ margin: 6px 0 0; color: rgba(156,163,175,.92); font-size: 13px; line-height:1.5; }
+    .stat .big{
+      font-size: 22px; font-weight: 850;
+      margin-top: 10px;
+      letter-spacing: -.2px;
+    }
+    .badges{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px; }
+    .badge{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,42,68,.75);
+      background: rgba(5,8,22,.35);
+      color: rgba(229,231,235,.82);
+    }
+
+    section{ padding: 28px 0; }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap: 14px;
+      margin-bottom: 12px;
+    }
+    h2{ margin:0; font-size: 22px; letter-spacing:-.2px; }
+    .hint{ color: rgba(156,163,175,.9); font-size: 13px; line-height:1.45; max-width: 64ch; }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 920px){ .grid{ grid-template-columns: 1fr; } }
+
+    .card{
+      border: 1px solid rgba(31,42,68,.75);
+      background: linear-gradient(180deg, rgba(11,18,40,.62), rgba(11,18,40,.35));
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(240px 120px at 15% 0%, rgba(56,189,248,.16), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .card > *{ position:relative; }
+    .card h3{ margin:0 0 6px; font-size: 16px; }
+    .card p{ margin:0; color: rgba(156,163,175,.92); font-size: 13px; line-height:1.55; }
+    .list{ margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px; }
+    .list li{
+      padding-left: 18px;
+      position:relative;
+      color: rgba(229,231,235,.85);
+      font-size: 13px;
+      line-height:1.4;
+    }
+    .list li::before{
+      content:"";
+      position:absolute; left:0; top:.55em;
+      width:9px; height:9px; border-radius: 3px;
+      background: linear-gradient(180deg, rgba(56,189,248,.9), rgba(34,197,94,.9));
+      box-shadow: 0 0 18px rgba(56,189,248,.28);
+      transform: translateY(-50%);
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 920px){ .steps{ grid-template-columns: 1fr; } }
+    .step{
+      border:1px solid rgba(31,42,68,.75);
+      background: rgba(5,8,22,.30);
+      border-radius: var(--radius);
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .step::after{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(220px 140px at 10% 0%, rgba(167,139,250,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .step > *{ position:relative; }
+    .num{
+      width:34px; height:34px; border-radius: 14px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      border:1px solid rgba(167,139,250,.35);
+      background: linear-gradient(180deg, rgba(167,139,250,.18), rgba(167,139,250,.06));
+      margin-bottom: 8px;
+    }
+    .step b{ display:block; margin-bottom:6px; }
+    .step span{ color: rgba(156,163,175,.92); font-size: 13px; line-height:1.5; }
+
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 920px){ .pricing{ grid-template-columns: 1fr; } }
+    .price{
+      border:1px solid rgba(31,42,68,.75);
+      border-radius: var(--radius2);
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(11,18,40,.65), rgba(11,18,40,.35));
+      box-shadow: var(--shadow);
+      position:relative; overflow:hidden;
+    }
+    .price::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(320px 180px at 20% 0%, rgba(34,197,94,.14), transparent 60%),
+                  radial-gradient(320px 180px at 80% 0%, rgba(56,189,248,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .price > *{ position:relative; }
+    .tag{
+      display:inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,.25);
+      background: rgba(56,189,248,.06);
+      font-size: 12px;
+      color: rgba(229,231,235,.88);
+      margin-bottom: 10px;
+    }
+    .money{
+      font-size: 30px; font-weight: 950; letter-spacing:-.5px;
+      margin: 6px 0 2px;
+    }
+    .per{ color: rgba(156,163,175,.9); font-size: 13px; margin-bottom: 10px; }
+    .note{
+      color: rgba(156,163,175,.92);
+      font-size: 12px;
+      line-height:1.45;
+      margin-top: 10px;
+      opacity:.95;
+    }
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .contact{ grid-template-columns: 1fr; } }
+    .form{
+      display:grid;
+      gap: 10px;
+    }
+    label{ font-size: 12px; color: rgba(229,231,235,.78); }
+    input, textarea{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(31,42,68,.9);
+      background: rgba(5,8,22,.35);
+      color: var(--text);
+      padding: 12px 12px;
+      outline:none;
+      font-size: 14px;
+    }
+    input:focus, textarea:focus{
+      border-color: rgba(56,189,248,.35);
+      box-shadow: var(--glow);
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+    .footer{
+      padding: 22px 0 34px;
+      color: rgba(156,163,175,.9);
+      font-size: 12px;
+      border-top: 1px solid rgba(31,42,68,.6);
+      margin-top: 14px;
+    }
+    .split{
+      display:flex; justify-content:space-between; align-items:center;
+      gap: 10px; flex-wrap:wrap;
+    }
+    .small-links{ display:flex; gap: 10px; flex-wrap:wrap; }
+    .small-links a{ color: rgba(156,163,175,.92); padding: 6px 10px; border-radius: 12px; }
+    .small-links a:hover{ background: rgba(56,189,248,.06); color: rgba(229,231,235,.86); }
+
+    /* tiny utility */
+    .muted{ color: rgba(156,163,175,.92); }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="TAITEQ Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:14px; opacity:.9;">TAITEQ</div>
+            <div style="font-size:12px; color:rgba(156,163,175,.92); font-weight:650;">Cloud & AI Consulting</div>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#work">Use Cases</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="cta">
+          <a class="btn secondary" href="#pricing">See Packages</a>
+          <a class="btn primary" href="#contact">Book a Free Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="panel">
+          <div class="panel-inner">
+            <div class="kicker"><span class="dot"></span> Fast, secure AI + automation that saves time and money</div>
+            <h1>
+              Build <span class="grad">smarter systems</span>.<br />
+              Automate work. Ship reliably.
+            </h1>
+            <p class="sub">
+              TAITEQ helps teams adopt AI responsibly and modernise cloud operations—without chaos.
+              We focus on <b>measurable outcomes</b>: faster response times, fewer errors, and scalable workflows.
+            </p>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="#contact">Get a Quick Quote</a>
+              <a class="btn" href="#services">Explore Services</a>
+              <a class="btn" href="#work">See Use Cases</a>
+            </div>
+
+            <div class="bullets">
+              <div class="pill">
+                <div class="icon">⚡</div>
+                <div>
+                  <b>Speed</b>
+                  <span>Deliver value in days, not months. Quick wins first.</span>
+                </div>
+              </div>
+              <div class="pill">
+                <div class="icon">🔒</div>
+                <div>
+                  <b>Security</b>
+                  <span>Privacy-first design with clear data boundaries.</span>
+                </div>
+              </div>
+              <div class="pill">
+                <div class="icon">📈</div>
+                <div>
+                  <b>Impact</b>
+                  <span>Automation + AI that reduces workload and increases reliability.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="badges" aria-label="Capabilities">
+              <span class="badge">AI Assistants</span>
+              <span class="badge">RAG / Knowledge Bots</span>
+              <span class="badge">Cloud Architecture</span>
+              <span class="badge">DevOps & CI/CD</span>
+              <span class="badge">Monitoring & Auto-Remediation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <div class="stat">
+            <h3>What you get</h3>
+            <p>Clarity + execution. A practical plan, rapid implementation, and handover you can run with.</p>
+            <div class="big">Outcome-driven delivery</div>
+            <div class="badges">
+              <span class="badge">Workflow map</span>
+              <span class="badge">AI readiness</span>
+              <span class="badge">Secure build</span>
+            </div>
+          </div>
+
+          <div class="stat">
+            <h3>Typical outcomes</h3>
+            <p class="muted">Examples from common client workflows:</p>
+            <div class="big"><span class="grad">30–70%</span> time saved</div>
+            <p>Through automated triage, document lookup, summarisation, and action routing.</p>
+          </div>
+
+          <div class="stat">
+            <h3>Best for</h3>
+            <p>Small teams & growing organisations that want AI + automation without hiring a full internal team.</p>
+            <div class="badges">
+              <span class="badge">Care & services</span>
+              <span class="badge">SMEs</span>
+              <span class="badge">Warehousing</span>
+              <span class="badge">Education</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Services</h2>
+          <div class="hint">Pick one outcome, ship it fast, then scale. Most clients start with a 1–2 week “quick win”.</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>AI Assistants for Teams</h3>
+          <p>Build helpful assistants that answer questions, draft responses, and guide staff through processes.</p>
+          <ul class="list">
+            <li>Customer support copilots (faster replies)</li>
+            <li>Internal “how-to” bots for staff</li>
+            <li>Document Q&A with secure access</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Knowledge Bots (RAG)</h3>
+          <p>Search your docs + tickets + SOPs and return accurate answers with sources.</p>
+          <ul class="list">
+            <li>Freshdesk / SharePoint / Drive style knowledge</li>
+            <li>Private data boundaries & permissions</li>
+            <li>Hallucination reduction with citations</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Automation & Workflow Fixes</h3>
+          <p>Remove manual work using automations that connect tools together.</p>
+          <ul class="list">
+            <li>Forms → CRM → email → actions</li>
+            <li>Meeting notes → tasks → updates</li>
+            <li>Triage + routing for support tickets</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Cloud & DevOps Modernisation</h3>
+          <p>Improve reliability, monitoring, CI/CD, and security posture.</p>
+          <ul class="list">
+            <li>Deployment pipelines & guardrails</li>
+            <li>Monitoring dashboards & alerts</li>
+            <li>Auto-remediation for common issues</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>AI Strategy & Readiness</h3>
+          <p>Know what to build, what to avoid, and how to protect your data.</p>
+          <ul class="list">
+            <li>Use-case scoring & roadmap</li>
+            <li>Data risk assessment</li>
+            <li>Cost + ROI estimates</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Training & Enablement</h3>
+          <p>Make your team confident using AI tools effectively and safely.</p>
+          <ul class="list">
+            <li>Prompting for business workflows</li>
+            <li>Policies: what’s allowed / not allowed</li>
+            <li>Playbooks & templates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>How TAITEQ Works</h2>
+          <div class="hint">A simple, repeatable delivery model that prioritises speed, security, and measurable results.</div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <b>Understand</b>
+          <span>We map your workflow, pain points, and data boundaries. Outcome + success metric defined.</span>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <b>Prove</b>
+          <span>We build a small proof quickly (days). You see it working before investing further.</span>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <b>Deploy</b>
+          <span>We implement securely, integrate with tools, and document everything for handover.</span>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <b>Optimise</b>
+          <span>We improve accuracy, speed, cost, and user adoption. Add modules as you grow.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section id="work">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Use Cases</h2>
+          <div class="hint">Examples of what we can ship as a first project (so you get value fast).</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Customer Support Copilot</h3>
+          <p>Draft replies, pull SOP steps, and summarise customer issues consistently.</p>
+          <ul class="list">
+            <li>Faster first response time</li>
+            <li>Consistent tone + quality</li>
+            <li>Escalation-ready summaries</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Internal Knowledge Bot</h3>
+          <p>Ask “How do we handle X?” and get the right procedure instantly.</p>
+          <ul class="list">
+            <li>New staff onboarding boost</li>
+            <li>Less repetitive questions</li>
+            <li>Versioned sources & audit trail</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Automation Starter Pack</h3>
+          <p>Connect your forms, inbox, spreadsheets, and messaging into one smooth flow.</p>
+          <ul class="list">
+            <li>Less admin & copy/paste</li>
+            <li>Cleaner tracking</li>
+            <li>Fewer missed follow-ups</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Packages</h2>
+          <div class="hint">Simple, starter-friendly pricing. You can begin small and scale when it’s working.</div>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="price">
+          <div class="tag">Starter</div>
+          <h3 style="margin:0;">Quick Win Build</h3>
+          <div class="money">£300–£600</div>
+          <div class="per">One-off • 3–5 days</div>
+          <ul class="list">
+            <li>1 workflow mapped + improved</li>
+            <li>Prototype assistant or automation</li>
+            <li>Handover + simple documentation</li>
+          </ul>
+          <p class="note">Best for: small teams who need immediate time savings.</p>
+          <div style="margin-top:12px;">
+            <a class="btn primary" href="#contact">Start with Starter</a>
+          </div>
+        </div>
+
+        <div class="price" style="border-color: rgba(34,197,94,.25);">
+          <div class="tag" style="border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.08);">Most Popular</div>
+          <h3 style="margin:0;">AI Assistant + Knowledge</h3>
+          <div class="money">£900–£1,800</div>
+          <div class="per">One-off • 1–2 weeks</div>
+          <ul class="list">
+            <li>Knowledge bot (docs/SOPs) with sources</li>
+            <li>Secure access approach</li>
+            <li>Usage tracking + improvement plan</li>
+          </ul>
+          <p class="note">Best for: organisations with lots of documents, policies, or repeated questions.</p>
+          <div style="margin-top:12px;">
+            <a class="btn primary" href="#contact">Choose Most Popular</a>
+          </div>
+        </div>
+
+        <div class="price">
+          <div class="tag">Ongoing</div>
+          <h3 style="margin:0;">Support & Optimisation</h3>
+          <div class="money">£50–£250</div>
+          <div class="per">Monthly • flexible</div>
+          <ul class="list">
+            <li>Updates & improvements</li>
+            <li>Prompt + workflow optimisation</li>
+            <li>Monitoring, fixes, small enhancements</li>
+          </ul>
+          <p class="note">Best for: keeping the solution reliable as your business grows.</p>
+          <div style="margin-top:12px;">
+            <a class="btn" href="#contact">Discuss Monthly Support</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; color: rgba(156,163,175,.9); font-size: 12px;">
+        Note: final quotes depend on your tools, data access, and timeline. If you’re a community organisation or charity, ask about discounts.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Contact</h2>
+          <div class="hint">Tell me what you need help with. I’ll respond within <b>24 hours</b> with next steps.</div>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="panel">
+          <div class="panel-inner">
+            <h3 style="margin:0 0 8px;">Book a free 15-minute call</h3>
+            <p class="muted" style="margin:0 0 14px; line-height:1.6;">
+              In the call we’ll pick one high-impact workflow and decide the fastest “quick win” to ship.
+            </p>
+
+            <div class="card" style="padding:14px;">
+              <h3 style="margin:0 0 6px;">What to include</h3>
+              <ul class="list">
+                <li>Your industry + team size</li>
+                <li>Your main pain point (time, errors, workload)</li>
+                <li>Where your info lives (docs, tickets, emails)</li>
+              </ul>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <!-- Replace these placeholders -->
+              <a class="btn primary" href="mailto:hello@taiteq.com?subject=TAITEQ%20Enquiry&body=Hi%20TAITEQ%2C%0A%0AIndustry%3A%20%0ATeam%20size%3A%20%0AProblem%3A%20%0ATools%20used%3A%20%0ATimeline%3A%20%0A%0AThanks%2C">Email TAITEQ</a>
+              <a class="btn" href="https://calendly.com/" target="_blank" rel="noreferrer">Add Calendly Link</a>
+            </div>
+
+            <p class="note">Tip: Replace <b>hello@taiteq.com</b> with your real email, and add your Calendly link when ready.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-inner">
+            <h3 style="margin:0 0 10px;">Quick Message</h3>
+
+            <!-- Simple “mailto” form: works without a backend -->
+            <form class="form" onsubmit="return sendMail(event)">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div>
+                <label for="message">What do you want to improve?</label>
+                <textarea id="message" name="message" placeholder="Example: We want a knowledge bot for staff to find SOP steps instantly..." required></textarea>
+              </div>
+              <button class="btn primary" type="submit">Send Message</button>
+              <div class="note">This opens your email app to send the message (no backend needed).</div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="container">
+          <div class="split">
+            <div>© <span id="year"></span> TAITEQ • Cloud & AI Consulting</div>
+            <div class="small-links">
+              <a href="#services">Services</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function sendMail(e){
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // Replace with your real email:
+      const to = "hello@taiteq.com";
+      const subject = encodeURIComponent("TAITEQ Enquiry — " + name);
+      const body = encodeURIComponent(
+        `Hi TAITEQ,\n\n` +
+        `Name: ${name}\n` +
+        `Email: ${email}\n\n` +
+        `Message:\n${message}\n\n` +
+        `Thanks,\n${name}`
+      );
+
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      return false;
+    }
+  </script>
+</body>
+</html>
